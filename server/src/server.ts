@@ -1,4 +1,5 @@
 import { createApp } from './app.js'
+import { disconnectDatabase } from './config/database.js'
 import { env } from './config/env.js'
 
 const app = createApp()
@@ -23,7 +24,11 @@ const server = app.listen(env.port, (error?: Error) => {
 
 function shutdown(signal: NodeJS.Signals): void {
   console.log(`${signal} received, closing server.`)
-  server.close(() => process.exit(0))
+  server.close(() => {
+    disconnectDatabase()
+      .catch((error: unknown) => console.error(error))
+      .finally(() => process.exit(0))
+  })
 }
 
 process.on('SIGINT', shutdown)

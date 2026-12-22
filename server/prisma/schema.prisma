@@ -1,0 +1,14 @@
+// HomeLink Kenya Prisma schema.
+// Models are added in later phases. Connection URLs live in prisma.config.ts.
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  runtime             = "nodejs"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "mysql"
+}

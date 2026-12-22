@@ -6,6 +6,9 @@ export interface EnvConfig {
   port: number
   nodeEnv: NodeEnvironment
   clientUrl: string
+  databaseUrl: string
+  /** Optional path to a CA certificate for verifying the database's TLS certificate. */
+  databaseSslCa: string | undefined
   isProduction: boolean
 }
 
@@ -23,6 +26,10 @@ function requireEnv(name: string): string {
     throw new Error(`Missing required environment variable: ${name}`)
   }
   return value
+}
+
+function optionalEnv(name: string): string | undefined {
+  return process.env[name]?.trim() || undefined
 }
 
 function parsePort(value: string): number {
@@ -44,11 +51,21 @@ function parseNodeEnv(value: string): NodeEnvironment {
   return value as NodeEnvironment
 }
 
+function parseDatabaseUrl(value: string): string {
+  if (!value.startsWith('mysql://')) {
+    // Never echo the value: it contains the database password.
+    throw new Error('DATABASE_URL must be a mysql:// connection string')
+  }
+  return value
+}
+
 const nodeEnv = parseNodeEnv(requireEnv('NODE_ENV'))
 
 export const env: EnvConfig = {
   port: parsePort(requireEnv('PORT')),
   nodeEnv,
   clientUrl: requireEnv('CLIENT_URL'),
+  databaseUrl: parseDatabaseUrl(requireEnv('DATABASE_URL')),
+  databaseSslCa: optionalEnv('DATABASE_SSL_CA'),
   isProduction: nodeEnv === 'production',
 }
