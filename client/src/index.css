@@ -1,1 +1,36 @@
 @import 'tailwindcss';
+
+/* HomeLink Kenya design tokens. Use as Tailwind utilities, e.g. bg-brand-700. */
+@theme {
+  /* Deep green: branding and primary actions. */
+  --color-brand-50: #edf7f2;
+  --color-brand-100: #d3ebdf;
+  --color-brand-600: #12784b;
+  --color-brand-700: #0f6440;
+  --color-brand-800: #0b5034;
+  --color-brand-900: #083d28;
+
+  /* Dark charcoal: body and navigation text. */
+  --color-ink: #1f2a30;
+  --color-ink-muted: #4b5860;
+}
+
+@layer base {
+  html {
+    /* Keeps anchored sections clear of the sticky header (h-16 / lg:h-20). */
+    scroll-padding-top: 4rem;
+    @variant lg {
+      scroll-padding-top: 5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-white text-ink antialiased;
+  }
+}
