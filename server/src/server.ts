@@ -1,4 +1,6 @@
 import { createApp } from './app.js'
+// Loaded for its startup validation: invalid business rules stop the server.
+import './config/businessRules.js'
 import { disconnectDatabase } from './config/database.js'
 import { env } from './config/env.js'
 
