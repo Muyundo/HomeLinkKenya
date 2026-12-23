@@ -1,8 +1,10 @@
+import { Hero } from './components/home/Hero.tsx'
+
+/** Homepage. Sections are added here as they are built. */
 function App() {
   return (
     <main>
-      <h1>HomeLink Kenya</h1>
-      <p>Frontend is running.</p>
+      <Hero />
     </main>
   )
 }
