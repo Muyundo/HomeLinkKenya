@@ -17,11 +17,11 @@ export function Logo({ onClick }: LogoProps) {
       <span className="flex size-9 items-center justify-center rounded-lg bg-brand-700 text-white">
         <House className="size-5" strokeWidth={2.25} aria-hidden="true" />
       </span>
-      <span className="flex items-baseline gap-1.5">
-        <span className="text-xl font-bold tracking-tight text-brand-700">
+      <span className="flex flex-col">
+        <span className="text-xl leading-none font-bold tracking-tight text-brand-700">
           HomeLink
         </span>
-        <span className="text-xs font-semibold tracking-wide text-ink-muted uppercase">
+        <span className="mt-1 text-[0.625rem] leading-none font-semibold tracking-[0.2em] text-ink-muted uppercase">
           Kenya
         </span>
       </span>
