@@ -6,6 +6,10 @@ import type { NavItem } from './navigation.ts'
 const focusRingOnDark =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white'
 
+// Read once when the app loads (rendering must stay pure); a page load in a
+// new year picks up the new value.
+const CURRENT_YEAR = new Date().getFullYear()
+
 interface FooterLinkGroup {
   id: string
   title: string
@@ -99,7 +103,7 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col gap-3 border-t border-white/15 py-6 text-sm text-brand-50/80 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 HomeLink Kenya. All rights reserved.</p>
+          <p>© {CURRENT_YEAR} HomeLink Kenya. All rights reserved.</p>
           <p className="flex items-center gap-1.5">
             <MapPin className="size-4 text-brand-100" aria-hidden="true" />
             Nairobi, Kenya

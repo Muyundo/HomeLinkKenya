@@ -37,10 +37,14 @@ const TRUST_INDICATORS: readonly TrustIndicator[] = [
  * Compact band of three trust indicators, shown below the hero.
  * Stacked with the icon beside the text on small screens; three even
  * columns with the icon above the text from md up.
+ *
+ * The id is the target of the header's "For Customers" link
+ * (/#for-customers), so keep the two in step.
  */
 export function TrustIndicators() {
   return (
     <section
+      id="for-customers"
       aria-labelledby="trust-heading"
       className="border-y border-brand-100 bg-brand-50"
     >
